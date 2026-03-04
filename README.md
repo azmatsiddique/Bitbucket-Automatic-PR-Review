@@ -1,18 +1,18 @@
-# 🤖 Automatic PR Reviewer & Analyzer
+# 🤖 Automatic PR Reviewer & Analyzer (Bitbucket)
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)
 ![Gemini AI](https://img.shields.io/badge/AI-Powered%20by%20Gemini-orange)
 
-An intelligent, AI-driven tool that automatically analyzes GitHub Pull Requests, provides insightful code reviews, and instantly alerts your team on Slack if critical issues are detected.
+An intelligent, AI-driven tool that automatically analyzes **Bitbucket Pull Requests**, provides insightful code reviews, and instantly alerts your team on Slack if critical issues are detected.
 
 ---
 
 ## 🚀 Features
 
-*   **🧠 deeply Smart Analysis**: Uses Google's **Gemini AI** to understand code context, logic, and security implications.
-*   **⚡ Automated Reviews**: Posts constructive, formatted comments directly on your GitHub PRs.
-*   **🛡️ Critical Issue Detection**: specifically looks for:
+*   **🧠 Smart Analysis**: Uses Google's **Gemini AI** to understand code context, logic, and security implications.
+*   **⚡ Automated Reviews**: Posts constructive, formatted comments directly on your Bitbucket PRs.
+*   **🛡️ Critical Issue Detection**: Specifically looks for:
     *   Security Vulnerabilities (SQLi, XSS, Hardcoded Secrets)
     *   Performance Bottlenecks
     *   Logic Errors & Race Conditions
@@ -28,7 +28,7 @@ The tool is built with a modular design for easy extensibility:
 
 ```mermaid
 graph LR
-    A[GitHub PR] --> B(GitHub Client)
+    A[Bitbucket PR] --> B(Bitbucket Client)
     B --> C{Main Logic}
     C --> D[Gemini AI Client]
     D -- Analysis --> C
@@ -40,7 +40,7 @@ graph LR
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/azmatsiddique/Automatic-PR-Review.git
+    git clone https://bitbucket.org/yourworkspace/Automatic-PR-Review.git
     cd Automatic-PR-Review
     ```
 
@@ -50,37 +50,52 @@ graph LR
     ```
 
 3.  **Configure Environment:**
-    Copy the example environment file and add your keys:
+    Create a `.env` file in the project root and add your credentials:
     ```bash
-    cp .env.example .env
+    cp .env.example .env   # if you have an example file
     ```
-    
-    Update `.env` with your credentials:
-    *   `GEMINI_API_KEY`: [Get it here](https://aistudio.google.com/)
-    *   `GITHUB_TOKEN`: GitHub Personal Access Token
-    *   `SLACK_WEBHOOK_URL`: Slack Incoming Webhook URL
+
+    Update `.env` with:
+    ```
+    GEMINI_API_KEY=your_gemini_api_key
+    BITBUCKET_USERNAME=your_bitbucket_username
+    BITBUCKET_APP_PASSWORD=your_bitbucket_app_password
+    SLACK_WEBHOOK_URL=your_slack_webhook_url
+    ```
+
+    | Variable | Description |
+    |---|---|
+    | `GEMINI_API_KEY` | [Get it here](https://aistudio.google.com/) |
+    | `BITBUCKET_USERNAME` | Your Bitbucket account username |
+    | `BITBUCKET_APP_PASSWORD` | Created in Bitbucket → **Account Settings → App passwords** (needs `pullrequest:read` and `pullrequest:write` scopes) |
+    | `SLACK_WEBHOOK_URL` | Slack Incoming Webhook URL (optional) |
 
 ## 🚦 Usage
 
 ### Analyze a Specific Repo
-Run the tool against any public (or private, with token) repository. It will scan all **OPEN** Pull Requests.
+Run the tool against any Bitbucket repository. It will scan all **OPEN** Pull Requests.
 
 ```bash
-python main.py owner/repository-name
+python main.py workspace/repository-name
 ```
-*Example:* `python main.py azmatsiddique/Automatic-PR-Review`
+*Example:* `python main.py azmatsiddique/my-project`
+
+You can also pass a full Bitbucket URL:
+```bash
+python main.py https://bitbucket.org/azmatsiddique/my-project
+```
 
 ### Dry Run Mode
 Test the analysis without posting comments or sending alerts. Perfect for testing.
 
 ```bash
-python main.py owner/repository-name --dry-run
+python main.py workspace/repository-name --dry-run
 ```
 
 ## 📂 Project Structure
 
 *   `src/gemini_client.py`: Handles interaction with Google Gemini API.
-*   `src/github_client.py`: Manages GitHub API calls (fetching diffs, posting comments).
+*   `src/bitbucket_client.py`: Manages Bitbucket API calls (fetching diffs, posting comments).
 *   `src/slack_client.py`: Sends notifications to Slack.
 *   `main.py`: The entry point and orchestrator.
 
